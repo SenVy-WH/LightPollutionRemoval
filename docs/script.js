@@ -54,9 +54,29 @@
       note: "Dense sky dome glow and blazing billboard halo: Multinex\u2020 tints the night sky blue with residual pink bloom, SFSNiD\u2020 leaves uneven clouds of haze, and GuidedAPSF introduces dark halo rings around the towers.",
     },
     {
+      id: "98",
+      label: "Harbor Light Trails (#98)",
+      note: "Washed-out urban haze above long-exposure boat trails: Multinex\u2020 shifts the skyline sky to saturated royal blue, while SFSNiD\u2020 and deflare models retain diffuse purple glare across the towers.",
+    },
+    {
+      id: "96",
+      label: "Riverfront Tower (#96)",
+      note: "Broad slate-blue sky dome around a central skyscraper: Multinex\u2020 leaves a blue sky tint, SFSNiD\u2020 retains bright haze streaks, and GuidedAPSF introduces dark banding halos along the tower silhouette.",
+    },
+    {
       id: "55",
       label: "Downtown Cyan Haze (#55)",
       note: "Wide-area cyan urban scattering: off-the-shelf models retain the teal sky veil, while Multinex\u2020 introduces magenta color drift across foreground buildings.",
+    },
+    {
+      id: "95",
+      label: "Bayfront Spire (#95)",
+      note: "Warm diffuse horizon sky glow and facade bloom: Multinex\u2020 shifts the night sky cool blue and dims warm facade tones, SFSNiD\u2020 leaves heavy gray-brown haze, and GuidedAPSF introduces dark outline rings.",
+    },
+    {
+      id: "66",
+      label: "Bayfront Panorama (#66)",
+      note: "Greenish-gray horizon scattering across a dense waterfront skyline: Multinex\u2020 adds a blue sky cast, SFSNiD\u2020 leaves uneven teal mist, and GuidedAPSF produces dark patches above the towers.",
     },
     {
       id: "58",
