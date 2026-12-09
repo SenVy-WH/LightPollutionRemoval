@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Light Pollution Removal in Nighttime Cityscape Photographs</title>
+  <meta
+    name="description"
+    content="Official project page for Light Pollution Removal in Nighttime Cityscape Photographs: physically grounded data synthesis, prompt-free flow matching with Pollution-Aware Updater, and reference-free HFC/SAS evaluation."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Light Pollution Removal</span>
+      </a>
+      <nav class="nav" aria-label="Page sections">
+        <a href="#abstract">Abstract</a>
+        <a href="#comparisons">Comparisons</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#quickstart">Inference</a>
+        <a href="#citation">BibTeX</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-header">
+          <p class="venue-note">Submitted to IEEE Transactions on Image Processing</p>
+          <h1>Light Pollution Removal in Nighttime Cityscape Photographs</h1>
+          <div class="authors">
+            <span>Hao Wang<sup>1</sup></span>
+            <span class="sep">&middot;</span>
+            <span>Xi Zhang<sup>2</sup></span>
+            <span class="sep">&middot;</span>
+            <span>Baoqing Sun<sup>1</sup></span>
+            <span class="sep">&middot;</span>
+            <span>Xiaolin Wu<sup>3,*</sup></span>
+          </div>
+          <p class="affiliations">
+            <span><sup>1</sup>Shandong University</span>
+            <span><sup>2</sup>Shanghai University</span>
+            <span><sup>3</sup>Southwest Jiaotong University</span>
+            <span class="corr"><sup>*</sup>Corresponding author</span>
+          </p>
+          <div class="hero-actions">
+            <a
+              class="btn btn-primary"
+              href="https://github.com/SenVy-WH/LightPollutionRemoval"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+              </svg>
+              <span>Code (GitHub)</span>
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="https://huggingface.co/SenVy-WH/LightPollutionRemoval"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                <line x1="12" y1="22.08" x2="12" y2="12" />
+              </svg>
+              <span>Pretrained Weights</span>
+            </a>
+            <a class="btn btn-ghost" href="#comparisons">Baseline Viewer</a>
+            <a class="btn btn-ghost" href="#citation">BibTeX</a>
+          </div>
+        </div>
+
+        <!-- Interactive Hero Before/After Comparison Stage -->
+        <div class="hero-stage">
+          <div
+            class="compare-stage"
+            id="hero-compare"
+            data-position="50"
+            role="group"
+            aria-label="Interactive before and after light pollution removal comparison"
+          >
+            <img
+              id="hero-after-img"
+              class="compare-img"
+              src="assets/scenes/95_ours.jpg"
+              alt="Restored nighttime cityscape photograph produced by our method"
+              draggable="false"
+            />
+            <div class="compare-before-wrap" id="hero-before-wrap">
+              <img
+                id="hero-before-img"
+                class="compare-img"
+                src="assets/scenes/95_input.jpg"
+                alt="Original light-polluted nighttime cityscape photograph"
+                draggable="false"
+              />
+            </div>
+            <span class="stage-tag stage-tag-left">Input</span>
+            <span class="stage-tag stage-tag-right stage-tag-accent">Ours</span>
+            <div class="compare-divider" id="hero-divider" aria-hidden="true">
+              <div class="compare-knob">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="8 7 3 12 8 17" />
+                  <polyline points="16 7 21 12 16 17" />
+                </svg>
+              </div>
+            </div>
+            <input
+              type="range"
+              class="compare-range"
+              id="hero-range"
+              min="0"
+              max="100"
+              step="0.1"
+              value="50"
+              aria-label="Drag to compare light-polluted input and restored output"
+            />
+          </div>
+
+          <div class="stage-meta">
+            <p class="stage-caption" id="hero-caption">
+              <strong>Bayfront Spire (Real #95):</strong> Suppresses wide-area warm sky glow and facade bloom while retaining crisp golden spire latticework and calm water reflections.
+            </p>
+            <span class="stage-hint">Drag slider or use arrow keys</span>
+          </div>
+
+          <div class="scene-strip" id="hero-thumbs" role="tablist" aria-label="Select real-world nighttime scene"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Abstract & Metrics -->
+    <section class="section section-border" id="abstract">
+      <div class="container">
+        <div class="abstract-grid">
+          <div class="abstract-body">
+            <h2>Abstract</h2>
+            <p>
+              Artificial lighting scatters through the urban atmosphere around visible sources, forming bright halos and bloom beyond emitters, while ground lighting hidden behind the skyline produces diffuse sky glow across the night sky. Existing nighttime restoration tasks such as low-light enhancement, nighttime dehazing, deflare, and single-image HDR do not jointly model local halos and horizon-wide sky glow.
+            </p>
+            <p>
+              We study single-image <strong>light pollution removal (LPR)</strong> to suppress both forms of atmospheric scattering while preserving genuine city lights, color balance, and architectural detail. We develop a physically grounded synthesis pipeline providing paired training images alongside explicit light source and pollution supervision, train a prompt-free flow matching network equipped with a <strong>Pollution-Aware Updater</strong>, and introduce two reference-free metrics—<strong>Halo Footprint Contraction (HFC)</strong> and <strong>Source-Aware Suppression (SAS)</strong>—to measure glow removal and emitter preservation without ground truth.
+            </p>
+          </div>
+
+          <aside class="metric-ledger" aria-label="Key experimental metrics">
+            <div class="metric-row">
+              <div class="metric-value">25.15 <span class="metric-unit">dB</span></div>
+              <div class="metric-desc">
+                <strong>Synthetic PSNR</strong>
+                <span>Highest fidelity across 265 unseen synthetic test pairs (+0.80 dB over SFSNiD<sup>&dagger;</sup>)</span>
+              </div>
+            </div>
+            <div class="metric-row">
+              <div class="metric-value">0.0868</div>
+              <div class="metric-desc">
+                <strong>Synthetic LPIPS</strong>
+                <span>Lowest perceptual distortion among all 15 evaluated baselines and fine-tuned models</span>
+              </div>
+            </div>
+            <div class="metric-row">
+              <div class="metric-value">0.2858 <span class="metric-sep">/</span> 0.3007</div>
+              <div class="metric-desc">
+                <strong>Average HFC / SAS</strong>
+                <span>Balanced glow contraction and light-source preservation across synthetic and real photographs</span>
+              </div>
+            </div>
+            <div class="metric-row">
+              <div class="metric-value">66.80% <span class="metric-unit">Top-1</span></div>
+              <div class="metric-desc">
+                <strong>Subjective User Study</strong>
+                <span>1.46 average rank across 12 methods, 100 participants, and 12,000 ranking entries</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Baseline Comparison Viewer -->
+    <section class="section section-border" id="comparisons">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Interactive Baseline Comparisons</h2>
+            <p class="section-lead">
+              Compare our restorations directly against off-the-shelf and domain-fine-tuned (<sup>&dagger;</sup>) nighttime restoration baselines on the three real-world scenes from Fig. 8 of the paper.
+            </p>
+          </div>
+          <div class="view-mode-switch" role="group" aria-label="Comparison display mode">
+            <button type="button" class="pill-btn is-active" data-mode="split">Split Slider</button>
+            <button type="button" class="pill-btn" data-mode="side">Side by Side</button>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <div class="control-group">
+            <span class="control-label">Scene</span>
+            <div class="pill-row" id="cmp-scene-tabs" role="tablist" aria-label="Comparison scene"></div>
+          </div>
+          <div class="control-group">
+            <span class="control-label">Left View</span>
+            <div class="pill-row" id="cmp-method-tabs" role="tablist" aria-label="Baseline method"></div>
+          </div>
+        </div>
+
+        <!-- Split mode -->
+        <div class="cmp-split-panel" id="cmp-split-panel">
+          <div class="compare-stage" id="baseline-compare" data-position="50">
+            <img
+              id="cmp-after-img"
+              class="compare-img"
+              src="assets/scenes/31_ours.jpg"
+              alt="Our restored output"
+              draggable="false"
+            />
+            <div class="compare-before-wrap" id="cmp-before-wrap">
+              <img
+                id="cmp-before-img"
+                class="compare-img"
+                src="assets/baselines/31_multinex_ft.jpg"
+                alt="Baseline method output"
+                draggable="false"
+              />
+            </div>
+            <span class="stage-tag stage-tag-left" id="cmp-left-label">Multinex&dagger; (CVPR'26)</span>
+            <span class="stage-tag stage-tag-right stage-tag-accent">Ours</span>
+            <div class="compare-divider" id="cmp-divider" aria-hidden="true">
+              <div class="compare-knob">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="8 7 3 12 8 17" />
+                  <polyline points="16 7 21 12 16 17" />
+                </svg>
+              </div>
+            </div>
+            <input
+              type="range"
+              class="compare-range"
+              id="cmp-range"
+              min="0"
+              max="100"
+              step="0.1"
+              value="50"
+              aria-label="Drag to compare selected baseline against our method"
+            />
+          </div>
+        </div>
+
+        <!-- Side-by-side mode -->
+        <div class="cmp-side-panel is-hidden" id="cmp-side-panel">
+          <figure class="side-card">
+            <img id="side-input-img" src="assets/scenes/31_input.jpg" alt="Original light-polluted input" />
+            <figcaption>Input</figcaption>
+          </figure>
+          <figure class="side-card">
+            <img id="side-baseline-img" src="assets/baselines/31_multinex_ft.jpg" alt="Selected baseline output" />
+            <figcaption id="side-baseline-label">Multinex&dagger; (CVPR'26)</figcaption>
+          </figure>
+          <figure class="side-card side-card-accent">
+            <img id="side-ours-img" src="assets/scenes/31_ours.jpg" alt="Our restored output" />
+            <figcaption>Ours</figcaption>
+          </figure>
+        </div>
+
+        <p class="cmp-note" id="cmp-note"></p>
+
+        <!-- General-Purpose Image Editing Comparison -->
+        <div class="subblock">
+          <div class="subblock-head">
+            <h3>Comparison with General-Purpose Image Editing Models</h3>
+            <p>
+              Under the instruction <em>&ldquo;Remove the light pollution and make the scene beautiful,&rdquo;</em> recent instruction-driven image editing models struggle to separate scattered glow from scene content—dimming legitimate lights, shifting vessel geometry, or hallucinating clouds and starry skies. Our specialized restoration preserves scene geometry, genuine city lights, and reflections.
+            </p>
+          </div>
+          <figure class="paper-figure paper-figure-dark">
+            <img
+              src="assets/figs/editing_cmp.jpg"
+              alt="Visual comparison against FLUX.3 Klein, Qwen-Image-2.1, GPT Image 2.0, and Nano Banana 2"
+              loading="lazy"
+            />
+            <figcaption>
+              Real-world comparison against open-weight (FLUX.3 Klein, Qwen-Image-2.1) and proprietary (GPT Image 2.0, Nano Banana 2) editing models.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Method Overview -->
+    <section class="section section-border" id="method">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Method Overview</h2>
+            <p class="section-lead">
+              Physically grounded paired data synthesis, spatially gated flow matching restoration, and reference-free evaluation designed specifically for urban light pollution.
+            </p>
+          </div>
+        </div>
+
+        <div class="method-tabs" role="tablist" aria-label="Method components">
+          <button type="button" class="tab-btn is-active" data-tab="network" role="tab" aria-selected="true">
+            1. Restoration Network
+          </button>
+          <button type="button" class="tab-btn" data-tab="synthesis" role="tab" aria-selected="false">
+            2. Data Synthesis Pipeline
+          </button>
+          <button type="button" class="tab-btn" data-tab="fields" role="tab" aria-selected="false">
+            3. Field &amp; Gate Visualization
+          </button>
+          <button type="button" class="tab-btn" data-tab="metrics" role="tab" aria-selected="false">
+            4. Reference-Free Metrics
+          </button>
+        </div>
+
+        <div class="method-panels">
+          <article class="method-panel is-active" data-panel="network">
+            <figure class="paper-figure">
+              <img
+                src="assets/figs/pipeline.png"
+                alt="Architecture of the prompt-free flow matching light pollution removal network and Pollution-Aware Updater"
+                loading="lazy"
+              />
+            </figure>
+            <div class="method-copy">
+              <h3>Image-Only Flow Matching with Pollution-Aware Updater</h3>
+              <p>
+                We build on a prompt-free FLUX.1-Kontext image backbone adapted via LoRA, removing text encoders and conditioning directly on the light-polluted input latent. A lightweight convolutional <strong>Field Predictor</strong> estimates explicit light source (<strong>S&#770;</strong>) and light pollution (<strong>P&#770;</strong>) fields and projects them into token-aligned condition features. Across all 57 transformer layers, our <strong>Pollution-Aware Updater</strong> combines a token-level pollution prior with a content-aware local gate to inject signed residuals solely onto target tokens&mdash;suppressing multi-scale glow in polluted regions while leaving genuine emitters and clean structures undisturbed.
+              </p>
+            </div>
+          </article>
+
+          <article class="method-panel" data-panel="synthesis">
+            <figure class="paper-figure">
+              <img
+                src="assets/figs/data_pipeline.png"
+                alt="Physically grounded light pollution synthesis pipeline with skyline sky glow, directional ALSF, and dual-scale local halo"
+                loading="lazy"
+              />
+            </figure>
+            <div class="method-copy">
+              <h3>Physically Grounded Urban Light Pollution Synthesis</h3>
+              <p>
+                Real nighttime light pollution combines distinct scattering regimes that cannot be captured by single isotropic blur kernels. Starting from clean nighttime photographs, sky masks, and segmented light sources, our synthesis pipeline composes three complementary components in linear radiance space before camera-response mapping: (a) <strong>skyline-induced sky glow</strong> from hidden ground emitters behind the urban horizon, (b) <strong>foreground directional ALSF and isotropic APSF spread</strong> capturing upward, downward, and asymmetric scattering tails, and (c) <strong>dual-scale local halos</strong> around intense lamp cores, paired with online source-consistent color augmentation for cool-white and neon generalization.
+              </p>
+            </div>
+          </article>
+
+          <article class="method-panel" data-panel="fields">
+            <figure class="paper-figure">
+              <img
+                src="assets/figs/attn_vis.jpg"
+                alt="Visualization of predicted light source fields, pollution fields, and Pollution-Aware Updater gate activations"
+                loading="lazy"
+              />
+            </figure>
+            <div class="method-copy">
+              <h3>Explicit Separation of Genuine Light Sources and Scattered Glow</h3>
+              <p>
+                Visualizing the internal predictions on real nightscapes confirms that the Field Predictor separates compact light-emitting cores from surrounding diffuse halos and sky glow, while the Pollution-Aware Updater gates concentrate updates on atmospheric scattering bands rather than clean architectural facades or lamp filaments.
+              </p>
+            </div>
+          </article>
+
+          <article class="method-panel" data-panel="metrics">
+            <figure class="paper-figure">
+              <img
+                src="assets/figs/metrics_vis.png"
+                alt="Illustration of Halo Footprint Contraction (HFC) and Source-Aware Suppression (SAS) reference-free evaluation metrics"
+                loading="lazy"
+              />
+            </figure>
+            <div class="method-copy">
+              <h3>Halo Footprint Contraction (HFC) &amp; Source-Aware Suppression (SAS)</h3>
+              <p>
+                Real nighttime photographs lack clean ground-truth references, while generic no-reference metrics fail to penalize global darkening or erased city lights. <strong>HFC</strong> quantifies spatial contraction of halo footprints around glowing regions, whereas <strong>SAS</strong> jointly rewards glow suppression in polluted surroundings and penalizes unwanted dimming of genuine light sources.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quantitative Results -->
+    <section class="section section-border" id="results">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Quantitative Evaluation</h2>
+            <p class="section-lead">
+              Evaluated on 265 synthetic test pairs across 53 unseen scenes and 100 real-world light-polluted urban photographs at 1024&times;768 / 768&times;1024, plus a 100-participant subjective ranking study.
+            </p>
+          </div>
+          <div class="table-tabs" role="tablist" aria-label="Results table selection">
+            <button type="button" class="pill-btn is-active" data-table="main">Main Benchmark</button>
+            <button type="button" class="pill-btn" data-table="ablation">Ablation Study</button>
+            <button type="button" class="pill-btn" data-table="userstudy">User Study</button>
+          </div>
+        </div>
+
+        <!-- Table 1: Main Benchmark -->
+        <div class="table-panel is-active" data-table-panel="main">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th rowspan="2">Method</th>
+                  <th rowspan="2">Task</th>
+                  <th rowspan="2">Venue</th>
+                  <th colspan="5" class="group-head">Synthetic (265 pairs)</th>
+                  <th colspan="2" class="group-head">Real (100 photos)</th>
+                  <th colspan="2" class="group-head">Average</th>
+                </tr>
+                <tr>
+                  <th class="num">PSNR &uarr;</th>
+                  <th class="num">SSIM &uarr;</th>
+                  <th class="num">LPIPS &darr;</th>
+                  <th class="num">HFC &uarr;</th>
+                  <th class="num">SAS &uarr;</th>
+                  <th class="num">HFC &uarr;</th>
+                  <th class="num">SAS &uarr;</th>
+                  <th class="num">HFC &uarr;</th>
+                  <th class="num">SAS &uarr;</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>NightEnhancement</td><td>LLIE</td><td>ECCV'22</td><td class="num">17.16</td><td class="num">0.7252</td><td class="num">0.2344</td><td class="num">0.0759</td><td class="num">0.0280</td><td class="num">&minus;0.0510</td><td class="num">&minus;0.0469</td><td class="num">0.0124</td><td class="num">&minus;0.0095</td></tr>
+                <tr><td>Multinex</td><td>LLIE</td><td>CVPR'26</td><td class="num">8.13</td><td class="num">0.4301</td><td class="num">0.3670</td><td class="num">&minus;1.3408</td><td class="num">&minus;1.2561</td><td class="num">&minus;1.6773</td><td class="num">&minus;1.6226</td><td class="num">&minus;1.5090</td><td class="num">&minus;1.4394</td></tr>
+                <tr><td>IntrinsicHDR</td><td>HDR</td><td>ECCV'24</td><td class="num">19.44</td><td class="num">0.7235</td><td class="num">0.2019</td><td class="num">0.1823</td><td class="num">0.1354</td><td class="num">0.1508</td><td class="num">&minus;0.0070</td><td class="num">0.1666</td><td class="num">0.0642</td></tr>
+                <tr><td>RecurrentHDR</td><td>HDR</td><td>SIGGRAPH Asia'26</td><td class="num">16.48</td><td class="num">0.7217</td><td class="num">0.1710</td><td class="num">0.0517</td><td class="num">&minus;0.0299</td><td class="num">0.0274</td><td class="num">&minus;0.0554</td><td class="num">0.0395</td><td class="num">&minus;0.0426</td></tr>
+                <tr><td>GuidedAPSF</td><td>Dehaze</td><td>ACM MM'23</td><td class="num">20.29</td><td class="num">0.7622</td><td class="num">0.2688</td><td class="num">0.1645</td><td class="num">0.1855</td><td class="num">0.0479</td><td class="num">0.1608</td><td class="num">0.1062</td><td class="num">0.1732</td></tr>
+                <tr><td>SFSNiD</td><td>Dehaze</td><td>CVPR'24</td><td class="num">19.82</td><td class="num">0.7711</td><td class="num">0.2612</td><td class="num">0.1422</td><td class="num">0.1496</td><td class="num">0.1459</td><td class="num">0.1295</td><td class="num">0.1441</td><td class="num">0.1396</td></tr>
+                <tr><td>NightHaze</td><td>Dehaze</td><td>AAAI'25</td><td class="num">17.15</td><td class="num">0.6521</td><td class="num">0.3234</td><td class="num">&minus;0.0217</td><td class="num">0.1556</td><td class="num">&minus;0.2153</td><td class="num">0.0135</td><td class="num">&minus;0.1185</td><td class="num">0.0845</td></tr>
+                <tr><td>BiLaLoRA</td><td>Dehaze</td><td>CVPR'26</td><td class="num">19.26</td><td class="num">0.7881</td><td class="num">0.1639</td><td class="num">0.0838</td><td class="num">0.0994</td><td class="num">&minus;0.4098</td><td class="num">&minus;0.2887</td><td class="num">&minus;0.1630</td><td class="num">&minus;0.0947</td></tr>
+                <tr><td>Flare7K++</td><td>Deflare</td><td>TPAMI'24</td><td class="num">20.30</td><td class="num">0.7947</td><td class="num">0.2439</td><td class="num">0.2136</td><td class="num second">0.2532</td><td class="num">0.0904</td><td class="num">0.0796</td><td class="num">0.1520</td><td class="num">0.1664</td></tr>
+                <tr><td>WGSFNet</td><td>Deflare</td><td>AAAI'26</td><td class="num">20.48</td><td class="num">0.7896</td><td class="num">0.2203</td><td class="num">0.1203</td><td class="num">0.2003</td><td class="num">0.0836</td><td class="num">0.0613</td><td class="num">0.1020</td><td class="num">0.1308</td></tr>
+                <tr class="row-divider"><td>Liu and Wu</td><td>LPR</td><td>arXiv'21</td><td class="num">16.79</td><td class="num">0.7292</td><td class="num">0.1749</td><td class="num">&minus;0.0679</td><td class="num">&minus;0.0960</td><td class="num">&minus;0.0986</td><td class="num">&minus;0.1256</td><td class="num">&minus;0.0832</td><td class="num">&minus;0.1108</td></tr>
+                <tr><td>NightEnhancement<sup>&dagger;</sup></td><td>LLIE</td><td>ECCV'22</td><td class="num">21.23</td><td class="num">0.7701</td><td class="num">0.2035</td><td class="num">0.1286</td><td class="num">0.1838</td><td class="num">0.0295</td><td class="num">0.0814</td><td class="num">0.0791</td><td class="num">0.1326</td></tr>
+                <tr><td>Multinex<sup>&dagger;</sup></td><td>LLIE</td><td>CVPR'26</td><td class="num">22.73</td><td class="num">0.8261</td><td class="num">0.1209</td><td class="num">0.2394</td><td class="num">0.2519</td><td class="num second">0.2316</td><td class="num second">0.2515</td><td class="num second">0.2355</td><td class="num second">0.2517</td></tr>
+                <tr><td>SFSNiD<sup>&dagger;</sup></td><td>Dehaze</td><td>CVPR'24</td><td class="num second">24.35</td><td class="num best">0.8633</td><td class="num second">0.0970</td><td class="num second">0.2481</td><td class="num">0.2386</td><td class="num">0.1500</td><td class="num">0.1383</td><td class="num">0.1990</td><td class="num">0.1884</td></tr>
+                <tr><td>BiLaLoRA<sup>&dagger;</sup></td><td>Dehaze</td><td>CVPR'26</td><td class="num">16.26</td><td class="num">0.6690</td><td class="num">0.3239</td><td class="num">0.1014</td><td class="num">&minus;0.0391</td><td class="num">&minus;0.0765</td><td class="num">&minus;0.5749</td><td class="num">0.0125</td><td class="num">&minus;0.3070</td></tr>
+                <tr class="row-ours">
+                  <td><strong>Ours</strong></td><td>LPR</td><td>&mdash;</td>
+                  <td class="num best">25.15</td><td class="num second">0.8454</td><td class="num best">0.0868</td>
+                  <td class="num best">0.3366</td><td class="num best">0.3471</td>
+                  <td class="num best">0.2350</td><td class="num best">0.2543</td>
+                  <td class="num best">0.2858</td><td class="num best">0.3007</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-footnote">
+            <sup>&dagger;</sup> Models fine-tuned on our training dataset following their official training protocols. Best values in <strong>bold</strong>, second-best underlined.
+          </p>
+        </div>
+
+        <!-- Table 2: Ablation Study -->
+        <div class="table-panel" data-table-panel="ablation">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th rowspan="2">Category</th>
+                  <th rowspan="2">Variant</th>
+                  <th colspan="5" class="group-head">Synthetic</th>
+                  <th colspan="2" class="group-head">Real</th>
+                  <th colspan="2" class="group-head">Average</th>
+                </tr>
+                <tr>
+                  <th class="num">PSNR &uarr;</th>
+                  <th class="num">SSIM &uarr;</th>
+                  <th class="num">LPIPS &darr;</th>
+                  <th class="num">HFC &uarr;</th>
+                  <th class="num">SAS &uarr;</th>
+                  <th class="num">HFC &uarr;</th>
+                  <th class="num">SAS &uarr;</th>
+                  <th class="num">HFC &uarr;</th>
+                  <th class="num">SAS &uarr;</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Data Synthesis</td><td>w/o Directional ALSF</td><td class="num">24.69</td><td class="num">0.8101</td><td class="num">0.0897</td><td class="num">0.2866</td><td class="num">0.3266</td><td class="num">0.2017</td><td class="num">0.2256</td><td class="num">0.2442</td><td class="num">0.2761</td></tr>
+                <tr><td>Data Synthesis</td><td>w/o Skyline-induced sky glow</td><td class="num">24.55</td><td class="num">0.8411</td><td class="num">0.0893</td><td class="num">0.2244</td><td class="num">0.2690</td><td class="num">0.1647</td><td class="num">0.1871</td><td class="num">0.1946</td><td class="num">0.2280</td></tr>
+                <tr><td>Data Synthesis</td><td>w/o Dual-scale local halo</td><td class="num">24.78</td><td class="num">0.8186</td><td class="num">0.0924</td><td class="num">0.2634</td><td class="num">0.3114</td><td class="num second">0.2137</td><td class="num second">0.2392</td><td class="num">0.2386</td><td class="num">0.2753</td></tr>
+                <tr class="row-divider"><td>Data Synthesis</td><td>w/o Online color augmentation</td><td class="num">25.07</td><td class="num">0.8291</td><td class="num second">0.0865</td><td class="num second">0.3154</td><td class="num">0.3160</td><td class="num">0.1883</td><td class="num">0.2020</td><td class="num">0.2518</td><td class="num">0.2590</td></tr>
+                <tr><td>Network &amp; Loss</td><td>w/o Pollution-Aware Updater</td><td class="num">24.88</td><td class="num">0.8212</td><td class="num second">0.0865</td><td class="num">0.2683</td><td class="num">0.3245</td><td class="num">0.1939</td><td class="num">0.2201</td><td class="num">0.2311</td><td class="num">0.2723</td></tr>
+                <tr><td>Network &amp; Loss</td><td>w/o Source loss</td><td class="num">24.42</td><td class="num">0.7981</td><td class="num">0.0932</td><td class="num">0.2685</td><td class="num">0.3202</td><td class="num">0.2016</td><td class="num">0.2250</td><td class="num">0.2350</td><td class="num">0.2726</td></tr>
+                <tr><td>Network &amp; Loss</td><td>w/o Pollution loss</td><td class="num best">25.29</td><td class="num">0.8226</td><td class="num">0.0893</td><td class="num">0.2880</td><td class="num">0.3274</td><td class="num">0.1893</td><td class="num">0.2145</td><td class="num">0.2387</td><td class="num">0.2710</td></tr>
+                <tr><td>Network &amp; Loss</td><td>w/o Pollution prior</td><td class="num">25.09</td><td class="num">0.8156</td><td class="num best">0.0840</td><td class="num">0.2879</td><td class="num">0.3326</td><td class="num">0.1856</td><td class="num">0.2054</td><td class="num">0.2368</td><td class="num">0.2690</td></tr>
+                <tr class="row-divider"><td>Network &amp; Loss</td><td>w/o Content gate</td><td class="num">24.76</td><td class="num best">0.8468</td><td class="num">0.0879</td><td class="num">0.3097</td><td class="num second">0.3429</td><td class="num">0.1965</td><td class="num">0.2263</td><td class="num second">0.2531</td><td class="num second">0.2846</td></tr>
+                <tr class="row-ours">
+                  <td><strong>Full Model</strong></td><td><strong>Ours</strong></td>
+                  <td class="num second">25.15</td><td class="num second">0.8454</td><td class="num">0.0868</td>
+                  <td class="num best">0.3366</td><td class="num best">0.3471</td>
+                  <td class="num best">0.2350</td><td class="num best">0.2543</td>
+                  <td class="num best">0.2858</td><td class="num best">0.3007</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-footnote">
+            All variants share the same backbone, data splits, and optimization schedule.
+          </p>
+        </div>
+
+        <!-- Table 3: User Study -->
+        <div class="table-panel" data-table-panel="userstudy">
+          <div class="userstudy-grid">
+            <div class="userstudy-summary">
+              <h3>100 Participants &middot; 12,000 Ranking Entries</h3>
+              <p>
+                Each participant ranked 12 shuffled outputs from 1 (best) to 12 (worst) across 10 sampled nighttime scenes based on glow suppression without dimming genuine emitters and overall nocturnal naturalness.
+              </p>
+              <div class="userstudy-highlights">
+                <div>
+                  <span class="hl-num">66.80%</span>
+                  <span class="hl-label">Top-1 preference rate</span>
+                </div>
+                <div>
+                  <span class="hl-num">98.40%</span>
+                  <span class="hl-label">Ranked in Top-3</span>
+                </div>
+                <div>
+                  <span class="hl-num">1.46</span>
+                  <span class="hl-label">Mean rank (1&ndash;12)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="userstudy-bars" id="userstudy-bars"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Start Inference -->
+    <section class="section section-border" id="quickstart">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Inference &amp; Weights</h2>
+            <p class="section-lead">
+              Pretrained LoRA and spatial-conditioning weights are hosted on Hugging Face and run on top of <code>black-forest-labs/FLUX.1-Kontext-dev</code> (image components only, skipping text encoders).
+            </p>
+          </div>
+        </div>
+
+        <div class="code-grid">
+          <div class="code-card">
+            <div class="code-card-head">
+              <span>Quick Start</span>
+              <button type="button" class="copy-btn" data-copy-target="code-infer">Copy</button>
+            </div>
+            <pre><code id="code-infer">git clone https://github.com/SenVy-WH/LightPollutionRemoval.git
+cd LightPollutionRemoval
+pip install -r requirements.txt
+
+python infer.py \
+  --input path/to/polluted.jpg \
+  --output path/to/restored.png \
+  --base-model black-forest-labs/FLUX.1-Kontext-dev \
+  --weights SenVy-WH/LightPollutionRemoval \
+  --quantize-4bit</code></pre>
+          </div>
+
+          <div class="code-card">
+            <div class="code-card-head">
+              <span>Optional: Merge LoRA Locally</span>
+              <button type="button" class="copy-btn" data-copy-target="code-merge">Copy</button>
+            </div>
+            <pre><code id="code-merge"># Merge LoRA weights into a local FLUX.1-Kontext-dev backbone
+python merge_lora.py \
+  --base-model black-forest-labs/FLUX.1-Kontext-dev \
+  --weights SenVy-WH/LightPollutionRemoval \
+  --output-dir ./checkpoints/lpr-fused
+
+# Run inference with the merged backbone
+python infer.py \
+  --input path/to/polluted.jpg \
+  --output path/to/restored.png \
+  --fused-backbone ./checkpoints/lpr-fused \
+  --weights SenVy-WH/LightPollutionRemoval \
+  --quantize-4bit</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Citation -->
+    <section class="section section-border" id="citation">
+      <div class="container">
+        <div class="citation-wrap">
+          <div class="citation-head">
+            <h2>Citation</h2>
+            <button type="button" class="copy-btn" data-copy-target="bibtex-code">Copy BibTeX</button>
+          </div>
+          <pre class="bibtex-block"><code id="bibtex-code">@article{wang2026light,
+  title   = {Light Pollution Removal in Nighttime Cityscape Photographs},
+  author  = {Wang, Hao and Zhang, Xi and Sun, Baoqing and Wu, Xiaolin},
+  journal = {IEEE Transactions on Image Processing},
+  year    = {2026},
+  note    = {Submitted}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>Light Pollution Removal in Nighttime Cityscape Photographs &middot; Code &amp; released weights under MIT License.</p>
+      <div class="footer-links">
+        <a href="https://github.com/SenVy-WH/LightPollutionRemoval" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://huggingface.co/SenVy-WH/LightPollutionRemoval" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+        <a href="https://github.com/SenVy-WH/LightPollutionRemoval/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

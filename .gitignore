@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Local model checkpoints and inference outputs
+checkpoints/
+weights/
+outputs/
+*.safetensors
+*.pt
+*.pth
+*.bin
+
+.DS_Store
+Thumbs.db
