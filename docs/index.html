@@ -39,7 +39,6 @@
     <section class="hero">
       <div class="container">
         <div class="hero-header">
-          <p class="venue-note">Submitted to IEEE Transactions on Image Processing</p>
           <h1>Light Pollution Removal in Nighttime Cityscape Photographs</h1>
           <div class="authors">
             <span>Hao Wang<sup>1</sup></span>
@@ -57,6 +56,19 @@
             <span class="corr"><sup>*</sup>Corresponding author</span>
           </p>
           <div class="hero-actions">
+            <a
+              class="btn btn-secondary"
+              href="#citation"
+              title="arXiv link will be updated upon posting"
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+              <span>Paper (arXiv)</span>
+            </a>
             <a
               class="btn btn-primary"
               href="https://github.com/SenVy-WH/LightPollutionRemoval"
@@ -79,9 +91,8 @@
                 <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
                 <line x1="12" y1="22.08" x2="12" y2="12" />
               </svg>
-              <span>Pretrained Weights</span>
+              <span>Hugging Face</span>
             </a>
-            <a class="btn btn-ghost" href="#comparisons">Baseline Viewer</a>
             <a class="btn btn-ghost" href="#citation">BibTeX</a>
           </div>
         </div>
@@ -200,7 +211,7 @@
           <div>
             <h2>Interactive Baseline Comparisons</h2>
             <p class="section-lead">
-              Compare our restorations directly against off-the-shelf and domain-fine-tuned (<sup>&dagger;</sup>) nighttime restoration baselines on the three real-world scenes from Fig. 8 of the paper.
+              Compare our restorations directly against off-the-shelf and domain-fine-tuned (<sup>&dagger;</sup>) nighttime restoration baselines on representative real-world scenes.
             </p>
           </div>
           <div class="view-mode-switch" role="group" aria-label="Comparison display mode">
@@ -226,7 +237,7 @@
             <img
               id="cmp-after-img"
               class="compare-img"
-              src="assets/scenes/31_ours.jpg"
+              src="assets/scenes/88_ours.jpg"
               alt="Our restored output"
               draggable="false"
             />
@@ -234,7 +245,7 @@
               <img
                 id="cmp-before-img"
                 class="compare-img"
-                src="assets/baselines/31_multinex_ft.jpg"
+                src="assets/baselines/88_multinex_ft.jpg"
                 alt="Baseline method output"
                 draggable="false"
               />
@@ -265,15 +276,15 @@
         <!-- Side-by-side mode -->
         <div class="cmp-side-panel is-hidden" id="cmp-side-panel">
           <figure class="side-card">
-            <img id="side-input-img" src="assets/scenes/31_input.jpg" alt="Original light-polluted input" />
+            <img id="side-input-img" src="assets/scenes/88_input.jpg" alt="Original light-polluted input" />
             <figcaption>Input</figcaption>
           </figure>
           <figure class="side-card">
-            <img id="side-baseline-img" src="assets/baselines/31_multinex_ft.jpg" alt="Selected baseline output" />
+            <img id="side-baseline-img" src="assets/baselines/88_multinex_ft.jpg" alt="Selected baseline output" />
             <figcaption id="side-baseline-label">Multinex&dagger; (CVPR'26)</figcaption>
           </figure>
           <figure class="side-card side-card-accent">
-            <img id="side-ours-img" src="assets/scenes/31_ours.jpg" alt="Our restored output" />
+            <img id="side-ours-img" src="assets/scenes/88_ours.jpg" alt="Our restored output" />
             <figcaption>Ours</figcaption>
           </figure>
         </div>
@@ -613,9 +624,8 @@ python infer.py \
           <pre class="bibtex-block"><code id="bibtex-code">@article{wang2026light,
   title   = {Light Pollution Removal in Nighttime Cityscape Photographs},
   author  = {Wang, Hao and Zhang, Xi and Sun, Baoqing and Wu, Xiaolin},
-  journal = {IEEE Transactions on Image Processing},
-  year    = {2026},
-  note    = {Submitted}
+  journal = {arXiv preprint arXiv:26XX.XXXXX},
+  year    = {2026}
 }</code></pre>
         </div>
       </div>

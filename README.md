@@ -15,8 +15,9 @@
 </p>
 
 <p align="center">
+  <a href="#citation"><img src="https://img.shields.io/badge/arXiv-Coming%20Soon-b31b1b?style=flat-square" alt="arXiv"></a>
   <a href="https://senvy-wh.github.io/LightPollutionRemoval/"><img src="https://img.shields.io/badge/Project-Page-d99b43?style=flat-square" alt="Project Page"></a>
-  <a href="https://huggingface.co/SenVy-WH/LightPollutionRemoval"><img src="https://img.shields.io/badge/Hugging%20Face-Weights-2f6feb?style=flat-square" alt="Hugging Face Weights"></a>
+  <a href="https://huggingface.co/SenVy-WH/LightPollutionRemoval"><img src="https://img.shields.io/badge/Hugging%20Face-Weights-2f6feb?style=flat-square" alt="Hugging Face"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-4c566a?style=flat-square" alt="MIT License"></a>
 </p>
 
@@ -150,8 +151,7 @@ python infer.py \
 @article{wang2026light,
   title   = {Light Pollution Removal in Nighttime Cityscape Photographs},
   author  = {Wang, Hao and Zhang, Xi and Sun, Baoqing and Wu, Xiaolin},
-  journal = {IEEE Transactions on Image Processing},
-  year    = {2026},
-  note    = {Submitted}
+  journal = {arXiv preprint arXiv:26XX.XXXXX},
+  year    = {2026}
 }
 ```
