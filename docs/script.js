@@ -276,11 +276,11 @@
     cmpMethodTabs.appendChild(btn);
   });
 
-  document.querySelectorAll(".view-mode-switch .pill-btn").forEach((btn) => {
+  document.querySelectorAll(".view-mode-switch .pill-btn[data-mode]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const mode = btn.dataset.mode;
       document
-        .querySelectorAll(".view-mode-switch .pill-btn")
+        .querySelectorAll(".view-mode-switch .pill-btn[data-mode]")
         .forEach((b) => b.classList.toggle("is-active", b === btn));
       cmpSplitPanel.classList.toggle("is-hidden", mode !== "split");
       cmpSidePanel.classList.toggle("is-hidden", mode !== "side");
@@ -288,6 +288,114 @@
   });
 
   renderBaselineComparison();
+
+  // General-purpose image editing models comparison
+  const EDIT_MODELS = [
+    {
+      slug: "nano_banana",
+      label: "Nano Banana 2",
+      note: "Nano Banana 2 preserves the foreground harbor more closely but replaces the polluted urban sky with a hallucinated Milky Way starfield while retaining local rooftop bloom.",
+    },
+    {
+      slug: "gpt_image",
+      label: "GPT Image 2.0",
+      note: "GPT Image 2.0 alters underlying scene geometry and vessel positions, shifts the night sky toward saturated navy blue, and hallucinates lit facade trusses onto the central tower.",
+    },
+    {
+      slug: "flux_klein",
+      label: "FLUX.3 Klein",
+      note: "FLUX.3 Klein turns off legitimate building neon signs and boat lights, erases the waterfront Ferris wheel, and hallucinates a band of gray clouds behind the skyline.",
+    },
+    {
+      slug: "qwen_image",
+      label: "Qwen-Image-2.1",
+      note: "Qwen-Image-2.1 increases global contrast and oversaturates water reflections while leaving purple-blue sky glow and rooftop halos largely intact.",
+    },
+    {
+      slug: "input",
+      label: "Input I",
+      note: "Original real-world harbor photograph degraded by diffuse horizon sky glow and local rooftop halos, compared directly against our restoration.",
+    },
+  ];
+
+  const editSlider = bindCompareSlider(
+    "edit-compare",
+    "edit-before-wrap",
+    "edit-divider",
+    "edit-range"
+  );
+  const editModelTabs = document.getElementById("edit-model-tabs");
+  const editBeforeImg = document.getElementById("edit-before-img");
+  const editLeftLabel = document.getElementById("edit-left-label");
+  const editNote = document.getElementById("edit-note");
+  const editSplitPanel = document.getElementById("edit-split-panel");
+  const editGridPanel = document.getElementById("edit-grid-panel");
+  const editControls = document.getElementById("edit-controls");
+
+  let activeEditModel = 0;
+
+  function renderEditComparison() {
+    const model = EDIT_MODELS[activeEditModel];
+    editBeforeImg.src = `assets/editing/${model.slug}.jpg`;
+    editLeftLabel.textContent = model.label;
+    editNote.textContent = model.note;
+    editModelTabs.querySelectorAll(".pill-btn").forEach((b, i) => {
+      b.classList.toggle("is-active", i === activeEditModel);
+    });
+  }
+
+  EDIT_MODELS.forEach((model, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pill-btn";
+    btn.textContent = model.label;
+    btn.addEventListener("click", () => {
+      activeEditModel = idx;
+      renderEditComparison();
+      editSlider.setPos(50);
+    });
+    editModelTabs.appendChild(btn);
+  });
+
+  document.querySelectorAll("#edit-mode-switch .pill-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const mode = btn.dataset.editMode;
+      document
+        .querySelectorAll("#edit-mode-switch .pill-btn")
+        .forEach((b) => b.classList.toggle("is-active", b === btn));
+      const isSplit = mode === "split";
+      editSplitPanel.classList.toggle("is-hidden", !isSplit);
+      editControls.classList.toggle("is-hidden", !isSplit);
+      editGridPanel.classList.toggle("is-hidden", isSplit);
+    });
+  });
+
+  renderEditComparison();
+
+  // Updater mechanism scene switcher (Tab 3)
+  const attnInputImg = document.getElementById("attn-input-img");
+  const attnWoAttn = document.getElementById("attn-wo-attn");
+  const attnWoUpd = document.getElementById("attn-wo-upd");
+  const attnWoOut = document.getElementById("attn-wo-out");
+  const attnWAttn = document.getElementById("attn-w-attn");
+  const attnWUpd = document.getElementById("attn-w-upd");
+  const attnWOut = document.getElementById("attn-w-out");
+
+  document.querySelectorAll("#attn-scene-switch .pill-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const sid = btn.dataset.attnScene;
+      document
+        .querySelectorAll("#attn-scene-switch .pill-btn")
+        .forEach((b) => b.classList.toggle("is-active", b === btn));
+      attnInputImg.src = `assets/method/attn_${sid}_input.jpg`;
+      attnWoAttn.src = `assets/method/attn_${sid}_wo_attn.jpg`;
+      attnWoUpd.src = `assets/method/attn_${sid}_wo_upd.jpg`;
+      attnWoOut.src = `assets/method/attn_${sid}_wo_out.jpg`;
+      attnWAttn.src = `assets/method/attn_${sid}_w_attn.jpg`;
+      attnWUpd.src = `assets/method/attn_${sid}_w_upd.jpg`;
+      attnWOut.src = `assets/method/attn_${sid}_w_out.jpg`;
+    });
+  });
 
   // Method tabs
   document.querySelectorAll(".method-tabs .tab-btn").forEach((btn) => {
