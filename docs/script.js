@@ -80,8 +80,8 @@
     },
     {
       id: "c4",
-      label: "Suspension Bridge",
-      note: "Cyan bridge glow and green-teal sky haze: Multinex\u2020 shifts the bridge and sky toward purple-magenta, while our method removes glare and preserves accurate bridge illumination and cable detail.",
+      label: "Landmark Spire",
+      note: "Heavy skyline glow and bright spire bloom: Multinex\u2020 tints the night sky blue with lingering spire and base halos, SFSNiD\u2020 retains hazy clouds, and GuidedAPSF introduces concentric sky rings, while our method clears the glow cleanly.",
     },
     {
       id: "c1",
