@@ -7,81 +7,93 @@
       id: "95",
       title: "Bayfront Spire",
       caption:
-        "<strong>Bayfront Spire (Real #95):</strong> Suppresses wide-area warm sky glow and facade bloom while retaining crisp golden spire latticework and calm water reflections.",
+        "<strong>Bayfront Spire:</strong> Suppresses wide-area warm sky glow and facade bloom while retaining crisp golden spire latticework and calm water reflections.",
     },
     {
       id: "88",
       title: "Waterfront Pavilion",
       caption:
-        "<strong>Waterfront Pavilion (Real #88):</strong> Clears pervasive purple-magenta atmospheric haze and bright rooftop bloom while keeping architectural ribs and water colors intact.",
+        "<strong>Waterfront Pavilion:</strong> Clears pervasive purple-magenta atmospheric haze and bright rooftop bloom while keeping architectural ribs and water colors intact.",
     },
     {
-      id: "7",
-      title: "Riverfront Skyline",
+      id: "65",
+      title: "Silhouetted Harbor",
       caption:
-        "<strong>Riverfront Skyline (Real #7):</strong> Removes dense blue-violet sky glow and intense billboard bloom while preserving sharp supertall silhouettes and shoreline reflections.",
+        "<strong>Silhouetted Harbor:</strong> Removes heavy orange-amber sky glow and tower glare while preserving warm golden city lights, silhouettes, and vivid crimson reflections.",
     },
     {
-      id: "55",
-      title: "Downtown Cyan Haze",
+      id: "45",
+      title: "Twin Towers",
       caption:
-        "<strong>Downtown Cyan Haze (Real #55):</strong> Eliminates wide-area teal-cyan urban sky glow and rooftop scattering while keeping crisp metropolitan lighting and natural color balance.",
+        "<strong>Twin Towers:</strong> Clears mixed warm-yellow smog on the left and cool-cyan haze on the right without distorting skyline lighting or facade geometry.",
     },
     {
       id: "22",
       title: "Coastal Towers",
       caption:
-        "<strong>Coastal Towers (Real #22):</strong> Eliminates cyan atmospheric scattering and sail-building halo bloom without darkening skyscraper lights or shoreline reflections.",
+        "<strong>Coastal Towers:</strong> Eliminates cyan atmospheric scattering and sail-building halo bloom without darkening skyscraper lights or shoreline reflections.",
     },
     {
       id: "58",
       title: "Urban Street Glare",
       caption:
-        "<strong>Urban Street Glare (Real #58):</strong> Removes scattered headlight reflection glare on the bus rear and tightens red traffic-signal halos without erasing genuine lamps.",
+        "<strong>Urban Street Glare:</strong> Removes scattered headlight reflection glare on the bus rear and tightens red traffic-signal halos without erasing genuine lamps.",
     },
   ];
 
-  // 2. Real-world baseline comparison scenes
+  // 2. Curated baseline comparison scenes (8 real-world + 2 synthetic with ground truth)
   const CMP_SCENES = [
     {
-      id: "88",
-      label: "Waterfront Pavilion (#88)",
-      note: "Pervasive purple-violet sky glow and rooftop bloom: Multinex\u2020 shifts the sky toward navy while leaving magenta rooftop halos, SFSNiD\u2020 retains mottled haze, and GuidedAPSF turns the sky muddy brown.",
+      id: "65",
+      label: "Silhouetted Harbor",
+      note: "Warm harbor haze and intense tower bloom: Multinex\u2020 shifts warm golden buildings toward unnatural green-cyan while leaving residual spots; our method clears the sky glow and preserves rich nocturnal colors.",
     },
     {
-      id: "7",
-      label: "Riverfront Skyline (#7)",
-      note: "Dense sky dome glow and blazing billboard halo: Multinex\u2020 tints the night sky blue with residual pink bloom, SFSNiD\u2020 leaves uneven clouds of haze, and GuidedAPSF introduces dark halo rings around the towers.",
+      id: "45",
+      label: "Twin Towers",
+      note: "Mixed warm smog and cool atmospheric haze: Multinex\u2020 leaves dense amber haze around the left tower and darkens the right sky toward blue; our method removes both scattering bands cleanly.",
+    },
+    {
+      id: "88",
+      label: "Waterfront Pavilion",
+      note: "Pervasive purple-violet sky glow and rooftop bloom: Multinex\u2020 tints the sky navy while leaving magenta rooftop halos, SFSNiD\u2020 retains mottled haze, and GuidedAPSF turns the sky muddy brown.",
+    },
+    {
+      id: "41",
+      label: "Ferry Waterfront",
+      note: "Broad horizon haze and bright violet-blue building bloom: Multinex\u2020 retains cool neon halos and drains warm reflections toward gray, whereas our method contracts halos while preserving water warmth.",
+    },
+    {
+      id: "81",
+      label: "Aerial Metropolis",
+      note: "Heavy blue atmospheric scattering across dense high-rises: Multinex\u2020 shifts the city toward purple-magenta with lingering glow, whereas our method restores clean metropolitan illumination.",
     },
     {
       id: "98",
-      label: "Harbor Light Trails (#98)",
-      note: "Washed-out urban haze above long-exposure boat trails: Multinex\u2020 shifts the skyline sky to saturated royal blue, while SFSNiD\u2020 and deflare models retain diffuse purple glare across the towers.",
+      label: "Harbor Light Trails",
+      note: "Washed-out urban haze above long-exposure boat trails: Multinex\u2020 turns the night sky saturated royal blue, while SFSNiD\u2020 and deflare models retain diffuse purple glare across the skyline.",
     },
     {
-      id: "96",
-      label: "Riverfront Tower (#96)",
-      note: "Broad slate-blue sky dome around a central skyscraper: Multinex\u2020 leaves a blue sky tint, SFSNiD\u2020 retains bright haze streaks, and GuidedAPSF introduces dark banding halos along the tower silhouette.",
-    },
-    {
-      id: "55",
-      label: "Downtown Cyan Haze (#55)",
-      note: "Wide-area cyan urban scattering: off-the-shelf models retain the teal sky veil, while Multinex\u2020 introduces magenta color drift across foreground buildings.",
-    },
-    {
-      id: "95",
-      label: "Bayfront Spire (#95)",
-      note: "Warm diffuse horizon sky glow and facade bloom: Multinex\u2020 shifts the night sky cool blue and dims warm facade tones, SFSNiD\u2020 leaves heavy gray-brown haze, and GuidedAPSF introduces dark outline rings.",
-    },
-    {
-      id: "66",
-      label: "Bayfront Panorama (#66)",
-      note: "Greenish-gray horizon scattering across a dense waterfront skyline: Multinex\u2020 adds a blue sky cast, SFSNiD\u2020 leaves uneven teal mist, and GuidedAPSF produces dark patches above the towers.",
+      id: "22",
+      label: "Coastal Towers",
+      note: "Wide-area cyan sky glow and sail-building halo: Multinex\u2020 retains bright neon halos around waterfront towers and GuidedAPSF creates dark sky arcs, while our method clears both sky glow and local bloom.",
     },
     {
       id: "58",
-      label: "Urban Street Glare (#58)",
+      label: "Urban Street Glare",
       note: "Intense reflection glare and red signal bloom: SFSNiD\u2020 turns the glare into a blue blotch, GuidedAPSF over-darkens surrounding structures, and deflare models leave vehicle glare intact.",
+    },
+    {
+      id: "syn1",
+      label: "Moonlit Skyline (Syn)",
+      hasGt: true,
+      note: "Synthetic test scene with ground truth: Multinex\u2020 erases the moon, leaves brown-pink rooftop bloom, and introduces a greenish building cast, while our restoration closely matches the clean reference.",
+    },
+    {
+      id: "syn2",
+      label: "Skyline Beams (Syn)",
+      hasGt: true,
+      note: "Synthetic test scene with ground truth: Multinex\u2020 retains bright vertical light cones and sky color blotches, whereas our method removes directional beams and broad sky glow cleanly.",
     },
   ];
 
@@ -93,6 +105,7 @@
     { slug: "guidedapsf", label: "GuidedAPSF (ACM MM'23)" },
     { slug: "wgsfnet", label: "WGSFNet (AAAI'26)" },
     { slug: "liuwu", label: "Liu & Wu (arXiv'21)" },
+    { slug: "gt", label: "Ground Truth", synOnly: true },
   ];
 
   // 3. Subjective User Study data (Table III: 100 participants, 12,000 entries)
@@ -216,11 +229,18 @@
 
   function renderBaselineComparison() {
     const scene = CMP_SCENES[activeCmpScene];
+    if (CMP_METHODS[activeCmpMethod].synOnly && !scene.hasGt) {
+      activeCmpMethod = 1;
+    }
     const method = CMP_METHODS[activeCmpMethod];
-    const leftSrc =
-      method.slug === "input"
-        ? `assets/scenes/${scene.id}_input.jpg`
-        : `assets/baselines/${scene.id}_${method.slug}.jpg`;
+    let leftSrc;
+    if (method.slug === "input") {
+      leftSrc = `assets/scenes/${scene.id}_input.jpg`;
+    } else if (method.slug === "gt") {
+      leftSrc = `assets/scenes/${scene.id}_gt.jpg`;
+    } else {
+      leftSrc = `assets/baselines/${scene.id}_${method.slug}.jpg`;
+    }
     const oursSrc = `assets/scenes/${scene.id}_ours.jpg`;
 
     cmpBeforeImg.src = leftSrc;
@@ -237,6 +257,8 @@
       b.classList.toggle("is-active", i === activeCmpScene);
     });
     cmpMethodTabs.querySelectorAll(".pill-btn").forEach((b, i) => {
+      const m = CMP_METHODS[i];
+      b.classList.toggle("is-hidden", Boolean(m.synOnly && !scene.hasGt));
       b.classList.toggle("is-active", i === activeCmpMethod);
     });
   }
