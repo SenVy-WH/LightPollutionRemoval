@@ -80,7 +80,7 @@
             </a>
             <a
               class="btn btn-primary"
-              href="https://huggingface.co/SenVy-WH/LightPollutionRemoval"
+              href="https://huggingface.co/9dooooo/LightPollutionRemoval"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -580,7 +580,7 @@ python infer.py \
   --input path/to/polluted.jpg \
   --output path/to/restored.png \
   --base-model black-forest-labs/FLUX.1-Kontext-dev \
-  --weights SenVy-WH/LightPollutionRemoval \
+  --weights 9dooooo/LightPollutionRemoval \
   --quantize-4bit</code></pre>
           </div>
 
@@ -592,7 +592,7 @@ python infer.py \
             <pre><code id="code-merge"># Merge LoRA weights into a local FLUX.1-Kontext-dev backbone
 python merge_lora.py \
   --base-model black-forest-labs/FLUX.1-Kontext-dev \
-  --weights SenVy-WH/LightPollutionRemoval \
+  --weights 9dooooo/LightPollutionRemoval \
   --output-dir ./checkpoints/lpr-fused
 
 # Run inference with the merged backbone
@@ -600,7 +600,7 @@ python infer.py \
   --input path/to/polluted.jpg \
   --output path/to/restored.png \
   --fused-backbone ./checkpoints/lpr-fused \
-  --weights SenVy-WH/LightPollutionRemoval \
+  --weights 9dooooo/LightPollutionRemoval \
   --quantize-4bit</code></pre>
           </div>
         </div>
@@ -632,7 +632,7 @@ python infer.py \
       <div class="footer-links">
         <a href="https://arxiv.org/abs/2604.09145" target="_blank" rel="noopener noreferrer">arXiv</a>
         <a href="https://github.com/SenVy-WH/LightPollutionRemoval" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://huggingface.co/SenVy-WH/LightPollutionRemoval" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+        <a href="https://huggingface.co/9dooooo/LightPollutionRemoval" target="_blank" rel="noopener noreferrer">Hugging Face</a>
         <a href="https://github.com/SenVy-WH/LightPollutionRemoval/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License</a>
       </div>
     </div>

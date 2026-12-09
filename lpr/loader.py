@@ -16,7 +16,7 @@ from .transformer import FluxImageTransformer
 from .updater import PollutionProcessorBank, install_pollution_processors
 
 DEFAULT_BASE_MODEL = "black-forest-labs/FLUX.1-Kontext-dev"
-DEFAULT_WEIGHTS_REPO = "SenVy-WH/LightPollutionRemoval"
+DEFAULT_WEIGHTS_REPO = "9dooooo/LightPollutionRemoval"
 
 
 def resolve_weights_dir(weights: str | Path) -> Path:
