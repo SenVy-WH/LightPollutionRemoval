@@ -57,15 +57,12 @@
           </p>
           <div class="hero-actions">
             <a
-              class="btn btn-secondary"
+              class="btn btn-primary"
               href="#citation"
               title="arXiv link will be updated upon posting"
             >
-              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                <polyline points="14 2 14 8 20 8" />
-                <line x1="16" y1="13" x2="8" y2="13" />
-                <line x1="16" y1="17" x2="8" y2="17" />
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor">
+                <path d="M3.8423 0a1.0037 1.0037 0 0 0-.922.6078c-.1536.3687-.0438.6275.2938 1.1113l6.9185 8.3597-1.0223 1.1058a1.0393 1.0393 0 0 0 .003 1.4229l1.2292 1.3135-5.4391 6.4444c-.2803.299-.4538.823-.2971 1.1986a1.0253 1.0253 0 0 0 .9585.635.9133.9133 0 0 0 .6891-.3405l5.783-6.126 7.4902 8.0051a.8527.8527 0 0 0 .6835.2597.9575.9575 0 0 0 .8777-.6138c.1577-.377-.017-.7502-.306-1.1407l-7.0518-8.3418 1.0632-1.13a.9626.9626 0 0 0 .0089-1.3165L4.6336.4639s-.3733-.4535-.768-.463zm0 .272h.0166c.2179.0052.4874.2715.5644.3639l.005.006.0052.0055 10.169 10.9905a.6915.6915 0 0 1-.0072.945l-1.0666 1.133-1.4982-1.7724-8.5994-10.39c-.3286-.472-.352-.6183-.2592-.841a.7307.7307 0 0 1 .6704-.4401Zm14.341 1.5701a.877.877 0 0 0-.6554.2418l-5.6962 6.1584 1.6944 1.8319 5.3089-6.5138c.3251-.4335.479-.6603.3247-1.0292a1.1205 1.1205 0 0 0-.9763-.689zm-7.6557 12.2823 1.3186 1.4135-5.7864 6.1295a.6494.6494 0 0 1-.4959.26.7516.7516 0 0 1-.706-.4669c-.1119-.2682.0359-.6864.2442-.9083l.0051-.0055.0047-.0055z" />
               </svg>
               <span>Paper (arXiv)</span>
             </a>
@@ -81,16 +78,12 @@
               <span>Code (GitHub)</span>
             </a>
             <a
-              class="btn btn-secondary"
+              class="btn btn-primary"
               href="https://huggingface.co/SenVy-WH/LightPollutionRemoval"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-                <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
-                <line x1="12" y1="22.08" x2="12" y2="12" />
-              </svg>
+              <img class="btn-icon-img" src="assets/hf-logo.svg" width="18" height="18" alt="" aria-hidden="true" />
               <span>Hugging Face</span>
             </a>
             <a class="btn btn-ghost" href="#citation">BibTeX</a>
@@ -211,7 +204,7 @@
           <div>
             <h2>Interactive Baseline Comparisons</h2>
             <p class="section-lead">
-              Compare our restorations directly against off-the-shelf and domain-fine-tuned (<sup>&dagger;</sup>) nighttime restoration baselines on representative real-world scenes.
+              Compare our restorations directly against off-the-shelf and domain-fine-tuned (<sup>&dagger;</sup>) nighttime restoration baselines on representative nighttime scenes.
             </p>
           </div>
           <div class="view-mode-switch" role="group" aria-label="Comparison display mode">
@@ -237,7 +230,7 @@
             <img
               id="cmp-after-img"
               class="compare-img"
-              src="assets/scenes/65_ours.jpg"
+              src="assets/scenes/45_ours.jpg"
               alt="Our restored output"
               draggable="false"
             />
@@ -245,7 +238,7 @@
               <img
                 id="cmp-before-img"
                 class="compare-img"
-                src="assets/baselines/65_multinex_ft.jpg"
+                src="assets/baselines/45_multinex_ft.jpg"
                 alt="Baseline method output"
                 draggable="false"
               />
@@ -276,15 +269,15 @@
         <!-- Side-by-side mode -->
         <div class="cmp-side-panel is-hidden" id="cmp-side-panel">
           <figure class="side-card">
-            <img id="side-input-img" src="assets/scenes/65_input.jpg" alt="Original light-polluted input" />
+            <img id="side-input-img" src="assets/scenes/45_input.jpg" alt="Original light-polluted input" />
             <figcaption>Input</figcaption>
           </figure>
           <figure class="side-card">
-            <img id="side-baseline-img" src="assets/baselines/65_multinex_ft.jpg" alt="Selected baseline output" />
+            <img id="side-baseline-img" src="assets/baselines/45_multinex_ft.jpg" alt="Selected baseline output" />
             <figcaption id="side-baseline-label">Multinex&dagger; (CVPR'26)</figcaption>
           </figure>
           <figure class="side-card side-card-accent">
-            <img id="side-ours-img" src="assets/scenes/65_ours.jpg" alt="Our restored output" />
+            <img id="side-ours-img" src="assets/scenes/45_ours.jpg" alt="Our restored output" />
             <figcaption>Ours</figcaption>
           </figure>
         </div>

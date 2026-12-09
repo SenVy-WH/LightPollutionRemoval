@@ -218,6 +218,12 @@ code {
   background: #ebb35e;
 }
 
+.btn-icon-img {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
 .btn-secondary {
   background: var(--bg-elev);
   color: var(--text);

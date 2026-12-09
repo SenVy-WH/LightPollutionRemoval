@@ -16,16 +16,16 @@
         "<strong>Waterfront Pavilion:</strong> Clears pervasive purple-magenta atmospheric haze and bright rooftop bloom while keeping architectural ribs and water colors intact.",
     },
     {
-      id: "65",
-      title: "Silhouetted Harbor",
-      caption:
-        "<strong>Silhouetted Harbor:</strong> Removes heavy orange-amber sky glow and tower glare while preserving warm golden city lights, silhouettes, and vivid crimson reflections.",
-    },
-    {
       id: "45",
       title: "Twin Towers",
       caption:
         "<strong>Twin Towers:</strong> Clears mixed warm-yellow smog on the left and cool-cyan haze on the right without distorting skyline lighting or facade geometry.",
+    },
+    {
+      id: "98",
+      title: "Harbor Light Trails",
+      caption:
+        "<strong>Harbor Light Trails:</strong> Removes washed-out purple-gray skyline haze above the waterfront while preserving sharp skyscrapers and golden boat trails.",
     },
     {
       id: "22",
@@ -41,13 +41,8 @@
     },
   ];
 
-  // 2. Curated baseline comparison scenes (8 real-world + 2 synthetic with ground truth)
+  // 2. Curated baseline comparison scenes
   const CMP_SCENES = [
-    {
-      id: "65",
-      label: "Silhouetted Harbor",
-      note: "Warm harbor haze and intense tower bloom: Multinex\u2020 shifts warm golden buildings toward unnatural green-cyan while leaving residual spots; our method clears the sky glow and preserves rich nocturnal colors.",
-    },
     {
       id: "45",
       label: "Twin Towers",
@@ -57,11 +52,6 @@
       id: "88",
       label: "Waterfront Pavilion",
       note: "Pervasive purple-violet sky glow and rooftop bloom: Multinex\u2020 tints the sky navy while leaving magenta rooftop halos, SFSNiD\u2020 retains mottled haze, and GuidedAPSF turns the sky muddy brown.",
-    },
-    {
-      id: "41",
-      label: "Ferry Waterfront",
-      note: "Broad horizon haze and bright violet-blue building bloom: Multinex\u2020 retains cool neon halos and drains warm reflections toward gray, whereas our method contracts halos while preserving water warmth.",
     },
     {
       id: "81",
@@ -84,16 +74,24 @@
       note: "Intense reflection glare and red signal bloom: SFSNiD\u2020 turns the glare into a blue blotch, GuidedAPSF over-darkens surrounding structures, and deflare models leave vehicle glare intact.",
     },
     {
-      id: "syn1",
-      label: "Moonlit Skyline (Syn)",
-      hasGt: true,
-      note: "Synthetic test scene with ground truth: Multinex\u2020 erases the moon, leaves brown-pink rooftop bloom, and introduces a greenish building cast, while our restoration closely matches the clean reference.",
+      id: "c3",
+      label: "Canal Houses",
+      note: "Intense riverside glare across illuminated brick facades: Multinex\u2020 leaves washed-out hazy blobs on both sides of the canal, whereas our method recovers sharp architecture and warm reflections.",
     },
     {
-      id: "syn2",
-      label: "Skyline Beams (Syn)",
-      hasGt: true,
-      note: "Synthetic test scene with ground truth: Multinex\u2020 retains bright vertical light cones and sky color blotches, whereas our method removes directional beams and broad sky glow cleanly.",
+      id: "c4",
+      label: "Suspension Bridge",
+      note: "Cyan bridge glow and green-teal sky haze: Multinex\u2020 shifts the bridge and sky toward purple-magenta, while our method removes glare and preserves accurate bridge illumination and cable detail.",
+    },
+    {
+      id: "c1",
+      label: "Moonlit Skyline",
+      note: "Broad skyline glow and intense red-magenta rooftop bloom: Multinex\u2020 erases the moon, leaves brown-pink bloom, and adds a greenish building cast, while our restoration keeps the moon and crisp neon signs intact.",
+    },
+    {
+      id: "c2",
+      label: "Skyline Beams",
+      note: "Directional light beams and broad horizon glow: Multinex\u2020 retains bright vertical glow cones and sky color blotches, whereas our method removes directional beams and sky glow cleanly.",
     },
   ];
 
@@ -105,7 +103,6 @@
     { slug: "guidedapsf", label: "GuidedAPSF (ACM MM'23)" },
     { slug: "wgsfnet", label: "WGSFNet (AAAI'26)" },
     { slug: "liuwu", label: "Liu & Wu (arXiv'21)" },
-    { slug: "gt", label: "Ground Truth", synOnly: true },
   ];
 
   // 3. Subjective User Study data (Table III: 100 participants, 12,000 entries)
@@ -229,18 +226,11 @@
 
   function renderBaselineComparison() {
     const scene = CMP_SCENES[activeCmpScene];
-    if (CMP_METHODS[activeCmpMethod].synOnly && !scene.hasGt) {
-      activeCmpMethod = 1;
-    }
     const method = CMP_METHODS[activeCmpMethod];
-    let leftSrc;
-    if (method.slug === "input") {
-      leftSrc = `assets/scenes/${scene.id}_input.jpg`;
-    } else if (method.slug === "gt") {
-      leftSrc = `assets/scenes/${scene.id}_gt.jpg`;
-    } else {
-      leftSrc = `assets/baselines/${scene.id}_${method.slug}.jpg`;
-    }
+    const leftSrc =
+      method.slug === "input"
+        ? `assets/scenes/${scene.id}_input.jpg`
+        : `assets/baselines/${scene.id}_${method.slug}.jpg`;
     const oursSrc = `assets/scenes/${scene.id}_ours.jpg`;
 
     cmpBeforeImg.src = leftSrc;
@@ -257,8 +247,6 @@
       b.classList.toggle("is-active", i === activeCmpScene);
     });
     cmpMethodTabs.querySelectorAll(".pill-btn").forEach((b, i) => {
-      const m = CMP_METHODS[i];
-      b.classList.toggle("is-hidden", Boolean(m.synOnly && !scene.hasGt));
       b.classList.toggle("is-active", i === activeCmpMethod);
     });
   }
