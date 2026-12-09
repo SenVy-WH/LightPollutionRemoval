@@ -15,6 +15,15 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("lpr-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <header class="topbar">
@@ -31,6 +40,33 @@
         <a href="#quickstart">Inference</a>
         <a href="#citation">BibTeX</a>
       </nav>
+      <div class="theme-switch" role="group" aria-label="Color theme">
+        <button
+          type="button"
+          class="theme-btn is-active"
+          data-set-theme="light"
+          aria-pressed="true"
+          title="Light theme"
+        >
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <span>Light</span>
+        </button>
+        <button
+          type="button"
+          class="theme-btn"
+          data-set-theme="dark"
+          aria-pressed="false"
+          title="Dark theme"
+        >
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <span>Dark</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -140,7 +176,7 @@
 
           <div class="stage-meta">
             <p class="stage-caption" id="hero-caption">
-              <strong>Bayfront Spire (Real #95):</strong> Suppresses wide-area warm sky glow and facade bloom while retaining crisp golden spire latticework and calm water reflections.
+              <strong>Bayfront Spire:</strong> Suppresses wide-area warm sky glow and facade bloom while retaining crisp golden spire latticework and calm water reflections.
             </p>
             <span class="stage-hint">Drag slider or use arrow keys</span>
           </div>
@@ -287,69 +323,14 @@
 
         <!-- General-Purpose Image Editing Comparison -->
         <div class="subblock" id="editing">
-          <div class="section-head subblock-bar">
-            <div class="subblock-head">
-              <h3>Comparison with General-Purpose Image Editing Models</h3>
-              <p>
-                Under the instruction <em>&ldquo;Remove the light pollution and make the scene beautiful,&rdquo;</em> general-purpose editing models alter scene geometry, dim legitimate city lights, or hallucinate clouds and starry skies. Inspect all outputs at native 1024&times;768 resolution below.
-              </p>
-            </div>
-            <div class="view-mode-switch" id="edit-mode-switch" role="group" aria-label="Editing comparison display mode">
-              <button type="button" class="pill-btn is-active" data-edit-mode="split">Split Slider</button>
-              <button type="button" class="pill-btn" data-edit-mode="grid">6-View Grid</button>
-            </div>
+          <div class="subblock-head">
+            <h3>Comparison with General-Purpose Image Editing Models</h3>
+            <p>
+              Under the instruction <em>&ldquo;Remove the light pollution and make the scene beautiful,&rdquo;</em> general-purpose editing models alter scene geometry, dim legitimate city lights, or hallucinate clouds and starry skies, whereas our prompt-free model suppresses atmospheric glow while preserving scene fidelity.
+            </p>
           </div>
 
-          <div class="controls-bar" id="edit-controls">
-            <div class="control-group">
-              <span class="control-label">Left View</span>
-              <div class="pill-row" id="edit-model-tabs" role="tablist" aria-label="General-purpose editing model"></div>
-            </div>
-          </div>
-
-          <div class="cmp-split-panel" id="edit-split-panel">
-            <div class="compare-stage" id="edit-compare" data-position="50">
-              <img
-                id="edit-after-img"
-                class="compare-img"
-                src="assets/editing/ours.jpg"
-                alt="Our restored output"
-                draggable="false"
-              />
-              <div class="compare-before-wrap" id="edit-before-wrap">
-                <img
-                  id="edit-before-img"
-                  class="compare-img"
-                  src="assets/editing/nano_banana.jpg"
-                  alt="General-purpose editing model output"
-                  draggable="false"
-                />
-              </div>
-              <span class="stage-tag stage-tag-left" id="edit-left-label">Nano Banana 2</span>
-              <span class="stage-tag stage-tag-right stage-tag-accent">Ours</span>
-              <div class="compare-divider" id="edit-divider" aria-hidden="true">
-                <div class="compare-knob">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="8 7 3 12 8 17" />
-                    <polyline points="16 7 21 12 16 17" />
-                  </svg>
-                </div>
-              </div>
-              <input
-                type="range"
-                class="compare-range"
-                id="edit-range"
-                min="0"
-                max="100"
-                step="0.1"
-                value="50"
-                aria-label="Drag to compare general-purpose editing model against our method"
-              />
-            </div>
-            <p class="cmp-note" id="edit-note"></p>
-          </div>
-
-          <div class="edit-grid is-hidden" id="edit-grid-panel">
+          <div class="edit-grid" id="edit-grid-panel">
             <figure class="side-card">
               <img src="assets/editing/input.jpg" alt="Light-polluted nighttime harbor input" loading="lazy" />
               <figcaption><strong>Input I</strong><span>Original light-polluted scene</span></figcaption>
@@ -408,8 +389,15 @@
 
         <div class="method-panels">
           <article class="method-panel is-active" data-panel="network">
-            <figure class="dark-figure">
+            <figure class="method-figure">
               <img
+                class="theme-img-light"
+                src="assets/figs/pipeline_light.png"
+                alt="Architecture of the prompt-free flow matching light pollution removal network and Pollution-Aware Updater"
+                loading="lazy"
+              />
+              <img
+                class="theme-img-dark"
                 src="assets/figs/pipeline_dark.png"
                 alt="Architecture of the prompt-free flow matching light pollution removal network and Pollution-Aware Updater"
                 loading="lazy"
@@ -424,8 +412,15 @@
           </article>
 
           <article class="method-panel" data-panel="synthesis">
-            <figure class="dark-figure">
+            <figure class="method-figure">
               <img
+                class="theme-img-light"
+                src="assets/figs/data_pipeline_light.png"
+                alt="Physically grounded light pollution synthesis pipeline with skyline sky glow, directional ALSF, and dual-scale local halo"
+                loading="lazy"
+              />
+              <img
+                class="theme-img-dark"
                 src="assets/figs/data_pipeline_dark.png"
                 alt="Physically grounded light pollution synthesis pipeline with skyline sky glow, directional ALSF, and dual-scale local halo"
                 loading="lazy"
@@ -440,9 +435,9 @@
           </article>
 
           <article class="method-panel" data-panel="fields">
-            <div class="dark-panel-card">
-              <div class="dark-panel-bar">
-                <span class="dark-panel-title">Attention &amp; Feature Update Maps (w/o vs. with Pollution-Aware Updater)</span>
+            <div class="method-panel-card">
+              <div class="method-panel-bar">
+                <span class="method-panel-title">Attention &amp; Feature Update Maps (w/o vs. with Pollution-Aware Updater)</span>
                 <div class="pill-row" id="attn-scene-switch" role="tablist" aria-label="Select updater visualization scene">
                   <button type="button" class="pill-btn is-active" data-attn-scene="s1">Hillside Skyline</button>
                   <button type="button" class="pill-btn" data-attn-scene="s2">Twin Towers</button>
@@ -503,7 +498,7 @@
           </article>
 
           <article class="method-panel" data-panel="metrics">
-            <div class="dark-panel-card">
+            <div class="method-panel-card">
               <div class="metrics-matrix">
                 <div class="metrics-head-row">
                   <span></span>
